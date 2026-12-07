@@ -1,14 +1,15 @@
-﻿using System;
-//using System.Collections.Generic;
-using System.Collections;
-using System.Linq;
-using System.Text;
-using System.Runtime.InteropServices;
-using System.IO;
+﻿using MeteorDetection;
 using OpenCvSharp;
 using OpenCvSharp.Blob;
+using System;
+//using System.Collections.Generic;
+using System.Collections;
 using System.Collections.Generic;
-using MeteorDetection;
+using System.IO;
+using System.Linq;
+using System.Runtime.InteropServices;
+using System.Runtime.InteropServices.ComTypes;
+using System.Text;
 
 namespace AFPv2
 {
@@ -584,18 +585,19 @@ namespace AFPv2
         /// </remarks>
         public void VideoWriterInit(string fn)
         {
-            log_fn = fn;
+            //log_fn = fn;
             int codec = FourCC.DIB; // Cv.FOURCC('D', 'I', 'B', ' ');  // 0; //非圧縮avi
                                     //this.vw = new CvVideoWriter(fn, codec, 29.97, new CvSize(this.width, this.height), true); //color
             //this.vw = new VideoWriter(fn, FourCC.DIB, 30, new Size(Width, Height), false); //mono NG ???
 //            this.vw = new VideoWriter(fn, VideoCaptureAPIs.FFMPEG, FourCC.FromFourChars('U','L','R','G'), 29.97, new Size(Width, Height), false); //UtVideo mono OK
-            this.vw = new VideoWriter(fn, VideoCaptureAPIs.FFMPEG, FourCC.FromFourChars('U', 'M', 'R', 'G'), 30.0, new Size(Width, Height), false); //UtVideo T2 mono OK
-            //this.vw = new VideoWriter(fn, FourCC.XVID, 30, new Size(Width, Height), false); //mono OK
+        //    this.vw = new VideoWriter(fn, VideoCaptureAPIs.FFMPEG, FourCC.FromFourChars('U', 'M', 'R', 'G'), 30.0, new Size(Width, Height), false); //UtVideo T2 mono OK
+            this.vw = new VideoWriter(fn, FourCC.XVID, 30, new Size(Width, Height), false); //mono OK
             fn += this.data[(this.bottom - 1) & this.mask].t.ToString("yyyyMMdd_HHmmss_fff") + string.Format("_{00}", NoCapDev) + ".avi";
             //this.writer = new StreamWriter( this.data[(this.bottom - 1) & this.mask].t.ToString("yyyyMMdd_HHmmss_fff") + string.Format("_{00}", NoCapDev) + ".txt", true, System.Text.Encoding.GetEncoding("shift_jis"));
             save_frame_count = 0;
 
-            log_fn += this.data[(this.bottom - 1) & this.mask].t.ToString("yyyyMMdd_HHmmss_fff") + string.Format("_{00}", NoCapDev) + ".txt";
+            //log_fn = this.data[(this.bottom - 1) & this.mask].t.ToString("yyyyMMdd_HHmmss_fff") + string.Format("_{00}", NoCapDev) + ".txt";
+            log_fn = System.IO.Path.ChangeExtension(fn, "txt");
             appendText = "";
         }
 

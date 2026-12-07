@@ -29,7 +29,10 @@ namespace MeteorDetection
         public double MaxSpeedPxPerSec = 1000; //H=100km v=72km/s 角速度=72/100*180/pi=41.3deg/s 2608px/180deg=14.5px/deg 41.3*14.5=599px/s　→ 余裕を見て1000px/sまで許容(AI:4000)
 
         /// <summary>この速度[px/s]未満は静止光源・瞬きなどとみなし確定させない</summary>
-        public double MinSpeedPxPerSec = 30; //AI:20   video 2Hzなので1/15
+        public double MinSpeedPxPerSec = 30;
+
+        /// <summary>トラックのカルマンフィルタのゲイン（既定値は実測流星で調整済み）</summary>
+        public KalmanParams Kalman = new KalmanParams();
     }
 
     /// <summary>
@@ -65,7 +68,7 @@ namespace MeteorDetection
         public int TotalTrackConfirmedCount = 0;
 
         /// <summary>対応付けを許容する最大距離（予測位置からの半径）[px] 時間関数　</summary>
-        public double tolerancePx(int tn, double err_max, double err_min = 3.0, int err_min_tn = 4)
+        public double tolerancePx(int tn, double err_max, double err_min = 4.0, int err_min_tn = 6)
         {
             double ans = err_max - ((err_max - err_min) / (err_min_tn - 1)) * (tn - 1);
             ans = Math.Max(ans, err_min);
@@ -93,14 +96,15 @@ namespace MeteorDetection
                     double d = Math.Sqrt(dx * dx + dy * dy);
                     if (d < bestDist) { bestDist = d; bestIdx = i; }
                 }
+                if (bestIdx >= 0) Console.WriteLine($"t:{t:HH:mm:ss.fff} ID:{tr.Id} bIdx:{bestIdx} bDist:{bestDist:F2} tr.Hits:{tr.Hits} det:({unmatched[bestIdx].Center.X:F1},{unmatched[bestIdx].Center.Y:F1}) pred:({pred.X:F1},{pred.Y:F1})");//debug
 
                 //if (bestIdx >= 0 && bestDist <= _cfg.GateRadiusPx)
-                if (bestIdx >= 0 && bestDist <= tolerancePx(tr.Hits, _cfg.GateRadiusPx))
+                if (bestIdx >= 0 && bestDist <= tolerancePx(tr.Hits, _cfg.GateRadiusPx, 4.0))
                 {
                     var d = unmatched[bestIdx];
                     tr.Update(d.Center, t, d.PeakValue);
                     unmatched.RemoveAt(bestIdx);
-                    Console.WriteLine($"bIdx:{bestIdx} bDist:{bestDist:F2} tr.Hits:{tr.Hits} ");//debug
+                    Console.WriteLine($"{tr.Id} bIdx:{bestIdx} bDist:{bestDist:F2} tr.Hits:{tr.Hits} ");//debug
 
                     if (!tr.Confirmed && tr.Hits >= _cfg.MinHitsToConfirm)
                     {
@@ -133,7 +137,7 @@ namespace MeteorDetection
 
             // 対応付かなかった検出から新規の暫定トラックを生成
             foreach (var d in unmatched)
-                _tracks.Add(new MeteorTrack(_nextId++, d.Center, t, d.PeakValue));
+                _tracks.Add(new MeteorTrack(_nextId++, d.Center, t, d.PeakValue, _cfg.Kalman));
 
             // 未検出が続いたトラックの終了・破棄
             for (int i = _tracks.Count - 1; i >= 0; i--)
@@ -146,6 +150,7 @@ namespace MeteorDetection
                     {
                         tr.Finish();
                         TrackEnded?.Invoke(tr);
+                        Console.WriteLine($"Track {tr.Id} lost at {t:HH:mm:ss.fff}");
                     }
                     _tracks.RemoveAt(i);
                 }

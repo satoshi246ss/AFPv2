@@ -52,27 +52,27 @@ namespace MeteorDetection
         private Mat _lastFrame;
 
         /// <summary>1フレーム分の処理を行う（撮像スレッドまたは処理スレッドから呼ぶ）。</summary>
-        public void ProcessFrame(Mat frameGray8u, Mat img_mask8u_s, DateTime timestampUtc)
+        public void ProcessFrame(Mat frameGray8u, Mat img_mask8u_s, DateTime timestamp)
         {
             _lastFrame = frameGray8u;
             var detections = Detector.Process(frameGray8u, img_mask8u_s);
             if (detections.Count > 0)
             {              
-                Console.WriteLine($"[{timestampUtc:HH:mm:ss.fff}] {detections.Count} detections");
+                Console.WriteLine($"[{timestamp:HH:mm:ss.fff}] {detections.Count} detections");
             }
-            Tracker.Step(detections, timestampUtc);
+            Tracker.Step(detections, timestamp);
             _frameIndex++;
         }
-        public List<MeteorDetection.Detection> ProcessFrameR(Mat frameGray8u, Mat img_mask8u_s, DateTime timestampUtc)
+        public List<MeteorDetection.Detection> ProcessFrameR(Mat frameGray8u, Mat img_mask8u_s, DateTime timestamp)
         {
             _lastFrame = frameGray8u;
             var detections = Detector.Process(frameGray8u, img_mask8u_s);
             if (detections.Count > 0)
             {
                 //Form1.fifo.set_detections(detections, frame_id);
-                Console.WriteLine($"[{timestampUtc:HH:mm:ss.fff}] {detections.Count} detections");
+                Console.WriteLine($"[{timestamp:HH:mm:ss.fff}]  ID:{_frameIndex} {detections.Count} detections");
             }
-            Tracker.Step(detections, timestampUtc);
+            Tracker.Step(detections, timestamp);
             _frameIndex++;
             return detections;
         }
@@ -123,7 +123,7 @@ namespace MeteorDetection
                 {
                     var crop = new Rect((int)pos.X - CropMarginPx, (int)pos.Y - CropMarginPx,
                         CropMarginPx * 2, CropMarginPx * 2);
-                    Recorder.SaveFrame(tr.Id, tr.LastSeen, _lastFrame, crop);
+                    ///Recorder.SaveFrame(tr.Id, tr.LastSeen, _lastFrame, crop);
                 }
             }
         }

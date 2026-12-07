@@ -23,15 +23,18 @@ namespace MeteorDetection
         private readonly Kalman1D _kx, _ky;
         private DateTime _lastTime;
 
-        public MeteorTrack(int id, Point2f initPos, DateTime t, double peakValue)
+        /// <param name="kalman">カルマンゲイン。省略時は KalmanParams の既定値（実測流星で調整済み）。</param>
+        public MeteorTrack(int id, Point2f initPos, DateTime t, double peakValue, KalmanParams kalman = null)
         {
             Id = id;
             FirstSeen = LastSeen = _lastTime = t;
             PeakValue = peakValue;
 
-            // 初期速度0、速度の初期不確かさは大きく（流星は方向・速度不明のため）
-            _kx = new Kalman1D(initPos.X, 0, posVar: 9, velVar: 2500, qPos: 4, qVel: 400, rMeas: 4);
-            _ky = new Kalman1D(initPos.Y, 0, posVar: 9, velVar: 2500, qPos: 4, qVel: 400, rMeas: 4);
+            // 初期速度0、速度の初期不確かさは非常に大きく（流星は方向・速度不明のため、
+            // 2点目の観測で速度がほぼ確定する）
+            var kp = kalman ?? new KalmanParams();
+            _kx = kp.Create(initPos.X);
+            _ky = kp.Create(initPos.Y);
 
             History.Add((t, initPos));
         }
@@ -45,11 +48,13 @@ namespace MeteorDetection
         /// <summary>時刻tまで観測なしで予測を進める（対応付け前に毎フレーム呼ぶ）。</summary>
         public void Predict(DateTime t)
         {
+            //Console.WriteLine($"A ID:{Id} _lastTime:{_lastTime:HH:mm:ss.fff}  t:{t:HH:mm:ss.fff}  Pos:{Position.X:F1},{Position.Y:F1}  _kx:{_kx.Pos:F1},{_ky.Pos:F1} _vel:{_kx.Vel:F1},{_ky.Vel:F1}");
             double dt = (t - _lastTime).TotalSeconds;
             if (dt <= 0) return;
             _kx.Predict(dt);
             _ky.Predict(dt);
             _lastTime = t;
+            //Console.WriteLine($"B ID:{Id} _lastTime:{_lastTime:HH:mm:ss.fff}  t:{t:HH:mm:ss.fff}  Pos:{Position.X:F1},{Position.Y:F1}  _kx:{_kx.Pos:F1},{_ky.Pos:F1} _vel:{_kx.Vel:F1},{_ky.Vel:F1}");
         }
 
         /// <summary>観測(検出位置)でフィルタを更新する。</summary>

@@ -173,6 +173,7 @@
       <DependentUpon>Form1.cs</DependentUpon>
     </Compile>
     <Compile Include="Form1User.cs" />
+    <Compile Include="FrameHeartbeat.cs" />
     <Compile Include="Kalman1D.cs" />
     <Compile Include="MeteorDetectionPipeline.cs" />
     <Compile Include="MeteorFrameDetector.cs" />

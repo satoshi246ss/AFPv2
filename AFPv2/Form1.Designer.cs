@@ -108,6 +108,8 @@
             this.trackBarBrightness = new System.Windows.Forms.TrackBar();
             this.numericUpDownContrast = new System.Windows.Forms.NumericUpDown();
             this.numericUpDownBrightness = new System.Windows.Forms.NumericUpDown();
+            this.numericUpDown1 = new System.Windows.Forms.NumericUpDown();
+            this.numericUpDown2 = new System.Windows.Forms.NumericUpDown();
             this.panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBoxLoupe)).BeginInit();
@@ -135,6 +137,8 @@
             ((System.ComponentModel.ISupportInitialize)(this.trackBarBrightness)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.numericUpDownContrast)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.numericUpDownBrightness)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.numericUpDown1)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.numericUpDown2)).BeginInit();
             this.SuspendLayout();
             // 
             // ObsStart
@@ -275,7 +279,7 @@
             // 
             this.numericUpDownStarMin.Location = new System.Drawing.Point(124, 581);
             this.numericUpDownStarMin.Name = "numericUpDownStarMin";
-            this.numericUpDownStarMin.Size = new System.Drawing.Size(120, 25);
+            this.numericUpDownStarMin.Size = new System.Drawing.Size(120, 19);
             this.numericUpDownStarMin.TabIndex = 8;
             // 
             // timerSavePost
@@ -397,14 +401,14 @@
             // 
             this.numericUpDown_daz.Location = new System.Drawing.Point(124, 612);
             this.numericUpDown_daz.Name = "numericUpDown_daz";
-            this.numericUpDown_daz.Size = new System.Drawing.Size(120, 25);
+            this.numericUpDown_daz.Size = new System.Drawing.Size(120, 19);
             this.numericUpDown_daz.TabIndex = 15;
             // 
             // numericUpDown_dalt
             // 
             this.numericUpDown_dalt.Location = new System.Drawing.Point(124, 643);
             this.numericUpDown_dalt.Name = "numericUpDown_dalt";
-            this.numericUpDown_dalt.Size = new System.Drawing.Size(120, 25);
+            this.numericUpDown_dalt.Size = new System.Drawing.Size(120, 19);
             this.numericUpDown_dalt.TabIndex = 16;
             // 
             // checkBox_DispMode
@@ -414,7 +418,7 @@
             this.checkBox_DispMode.CheckState = System.Windows.Forms.CheckState.Checked;
             this.checkBox_DispMode.Location = new System.Drawing.Point(12, 719);
             this.checkBox_DispMode.Name = "checkBox_DispMode";
-            this.checkBox_DispMode.Size = new System.Drawing.Size(107, 22);
+            this.checkBox_DispMode.Size = new System.Drawing.Size(81, 21);
             this.checkBox_DispMode.TabIndex = 17;
             this.checkBox_DispMode.Text = "DispMode";
             this.checkBox_DispMode.UseVisualStyleBackColor = true;
@@ -424,7 +428,7 @@
             // 
             this.numericUpDownStarCount.Location = new System.Drawing.Point(124, 674);
             this.numericUpDownStarCount.Name = "numericUpDownStarCount";
-            this.numericUpDownStarCount.Size = new System.Drawing.Size(120, 25);
+            this.numericUpDownStarCount.Size = new System.Drawing.Size(120, 19);
             this.numericUpDownStarCount.TabIndex = 18;
             // 
             // numericUpDownRoll
@@ -447,7 +451,7 @@
             0,
             -2147483648});
             this.numericUpDownRoll.Name = "numericUpDownRoll";
-            this.numericUpDownRoll.Size = new System.Drawing.Size(120, 25);
+            this.numericUpDownRoll.Size = new System.Drawing.Size(120, 19);
             this.numericUpDownRoll.TabIndex = 100;
             this.numericUpDownRoll.ValueChanged += new System.EventHandler(this.numericUpDownRoll_ValueChanged);
             // 
@@ -456,7 +460,7 @@
             this.labelRoll.AutoSize = true;
             this.labelRoll.Location = new System.Drawing.Point(12, 414);
             this.labelRoll.Name = "labelRoll";
-            this.labelRoll.Size = new System.Drawing.Size(77, 18);
+            this.labelRoll.Size = new System.Drawing.Size(55, 12);
             this.labelRoll.TabIndex = 101;
             this.labelRoll.Text = "Roll (deg)";
             this.labelRoll.Click += new System.EventHandler(this.labelRoll_Click);
@@ -481,7 +485,7 @@
             0,
             -2147483648});
             this.numericUpDownTiltX.Name = "numericUpDownTiltX";
-            this.numericUpDownTiltX.Size = new System.Drawing.Size(120, 25);
+            this.numericUpDownTiltX.Size = new System.Drawing.Size(120, 19);
             this.numericUpDownTiltX.TabIndex = 104;
             this.numericUpDownTiltX.ValueChanged += new System.EventHandler(this.numericUpDownTiltX_ValueChanged_1);
             // 
@@ -513,7 +517,7 @@
             0,
             -2147483648});
             this.numericUpDownTiltY.Name = "numericUpDownTiltY";
-            this.numericUpDownTiltY.Size = new System.Drawing.Size(120, 25);
+            this.numericUpDownTiltY.Size = new System.Drawing.Size(120, 19);
             this.numericUpDownTiltY.TabIndex = 102;
             this.numericUpDownTiltY.ValueChanged += new System.EventHandler(this.numericUpDownTiltY_ValueChanged);
             // 
@@ -600,7 +604,7 @@
             0,
             0});
             this.numericUpDownLoupeZoom.Name = "numericUpDownLoupeZoom";
-            this.numericUpDownLoupeZoom.Size = new System.Drawing.Size(71, 25);
+            this.numericUpDownLoupeZoom.Size = new System.Drawing.Size(71, 19);
             this.numericUpDownLoupeZoom.TabIndex = 101;
             this.numericUpDownLoupeZoom.Value = new decimal(new int[] {
             4,
@@ -624,7 +628,7 @@
             0,
             0});
             this.numericUpDownLoupeSize.Name = "numericUpDownLoupeSize";
-            this.numericUpDownLoupeSize.Size = new System.Drawing.Size(71, 25);
+            this.numericUpDownLoupeSize.Size = new System.Drawing.Size(71, 19);
             this.numericUpDownLoupeSize.TabIndex = 102;
             this.numericUpDownLoupeSize.Value = new decimal(new int[] {
             100,
@@ -654,7 +658,7 @@
             0,
             0});
             this.numericUpDownDetBin.Name = "numericUpDownDetBin";
-            this.numericUpDownDetBin.Size = new System.Drawing.Size(120, 25);
+            this.numericUpDownDetBin.Size = new System.Drawing.Size(120, 19);
             this.numericUpDownDetBin.TabIndex = 210;
             this.numericUpDownDetBin.Value = new decimal(new int[] {
             2,
@@ -676,7 +680,7 @@
             this.numericUpDownDetThreshK.DecimalPlaces = 1;
             this.numericUpDownDetThreshK.Location = new System.Drawing.Point(124, 925);
             this.numericUpDownDetThreshK.Name = "numericUpDownDetThreshK";
-            this.numericUpDownDetThreshK.Size = new System.Drawing.Size(120, 25);
+            this.numericUpDownDetThreshK.Size = new System.Drawing.Size(120, 19);
             this.numericUpDownDetThreshK.TabIndex = 212;
             this.numericUpDownDetThreshK.Value = new decimal(new int[] {
             6,
@@ -704,7 +708,7 @@
             0,
             0});
             this.numericUpDownDetMinTh.Name = "numericUpDownDetMinTh";
-            this.numericUpDownDetMinTh.Size = new System.Drawing.Size(120, 25);
+            this.numericUpDownDetMinTh.Size = new System.Drawing.Size(120, 19);
             this.numericUpDownDetMinTh.TabIndex = 214;
             this.numericUpDownDetMinTh.Value = new decimal(new int[] {
             12,
@@ -730,7 +734,7 @@
             0,
             0});
             this.numericUpDownDetMinArea.Name = "numericUpDownDetMinArea";
-            this.numericUpDownDetMinArea.Size = new System.Drawing.Size(120, 25);
+            this.numericUpDownDetMinArea.Size = new System.Drawing.Size(120, 19);
             this.numericUpDownDetMinArea.TabIndex = 216;
             this.numericUpDownDetMinArea.Value = new decimal(new int[] {
             2,
@@ -751,7 +755,7 @@
             // 
             this.numericUpDownDetDilate.Location = new System.Drawing.Point(124, 1018);
             this.numericUpDownDetDilate.Name = "numericUpDownDetDilate";
-            this.numericUpDownDetDilate.Size = new System.Drawing.Size(120, 25);
+            this.numericUpDownDetDilate.Size = new System.Drawing.Size(120, 19);
             this.numericUpDownDetDilate.TabIndex = 218;
             this.numericUpDownDetDilate.Value = new decimal(new int[] {
             3,
@@ -782,7 +786,7 @@
             0,
             0});
             this.numericUpDownGateRadiusPx.Name = "numericUpDownGateRadiusPx";
-            this.numericUpDownGateRadiusPx.Size = new System.Drawing.Size(120, 25);
+            this.numericUpDownGateRadiusPx.Size = new System.Drawing.Size(120, 19);
             this.numericUpDownGateRadiusPx.TabIndex = 220;
             this.numericUpDownGateRadiusPx.Value = new decimal(new int[] {
             60,
@@ -798,7 +802,7 @@
             this.checkBoxShowMaskOverlay.CheckState = System.Windows.Forms.CheckState.Checked;
             this.checkBoxShowMaskOverlay.Location = new System.Drawing.Point(264, 862);
             this.checkBoxShowMaskOverlay.Name = "checkBoxShowMaskOverlay";
-            this.checkBoxShowMaskOverlay.Size = new System.Drawing.Size(196, 22);
+            this.checkBoxShowMaskOverlay.Size = new System.Drawing.Size(138, 21);
             this.checkBoxShowMaskOverlay.TabIndex = 221;
             this.checkBoxShowMaskOverlay.Text = "マスク除外領域を表示";
             this.checkBoxShowMaskOverlay.UseVisualStyleBackColor = true;
@@ -811,7 +815,7 @@
             this.checkBoxUseStarMask.CheckState = System.Windows.Forms.CheckState.Checked;
             this.checkBoxUseStarMask.Location = new System.Drawing.Point(264, 832);
             this.checkBoxUseStarMask.Name = "checkBoxUseStarMask";
-            this.checkBoxUseStarMask.Size = new System.Drawing.Size(142, 22);
+            this.checkBoxUseStarMask.Size = new System.Drawing.Size(102, 21);
             this.checkBoxUseStarMask.TabIndex = 222;
             this.checkBoxUseStarMask.Text = "星マスクを適用";
             this.checkBoxUseStarMask.UseVisualStyleBackColor = true;
@@ -819,7 +823,7 @@
             // numericUpDownFramerate
             // 
             this.numericUpDownFramerate.DecimalPlaces = 1;
-            this.numericUpDownFramerate.Location = new System.Drawing.Point(160, 352);
+            this.numericUpDownFramerate.Location = new System.Drawing.Point(160, 354);
             this.numericUpDownFramerate.Maximum = new decimal(new int[] {
             1000,
             0,
@@ -831,7 +835,7 @@
             0,
             0});
             this.numericUpDownFramerate.Name = "numericUpDownFramerate";
-            this.numericUpDownFramerate.Size = new System.Drawing.Size(84, 25);
+            this.numericUpDownFramerate.Size = new System.Drawing.Size(84, 19);
             this.numericUpDownFramerate.TabIndex = 27;
             this.numericUpDownFramerate.Value = new decimal(new int[] {
             30,
@@ -845,7 +849,7 @@
             this.labelFramerate.AutoSize = true;
             this.labelFramerate.Location = new System.Drawing.Point(286, 356);
             this.labelFramerate.Name = "labelFramerate";
-            this.labelFramerate.Size = new System.Drawing.Size(30, 18);
+            this.labelFramerate.Size = new System.Drawing.Size(21, 12);
             this.labelFramerate.TabIndex = 28;
             this.labelFramerate.Text = "fps";
             // 
@@ -856,7 +860,7 @@
             this.checkBox_ExposureAuto.CheckState = System.Windows.Forms.CheckState.Checked;
             this.checkBox_ExposureAuto.Location = new System.Drawing.Point(12, 292);
             this.checkBox_ExposureAuto.Name = "checkBox_ExposureAuto";
-            this.checkBox_ExposureAuto.Size = new System.Drawing.Size(142, 22);
+            this.checkBox_ExposureAuto.Size = new System.Drawing.Size(106, 21);
             this.checkBox_ExposureAuto.TabIndex = 22;
             this.checkBox_ExposureAuto.Text = "Exposure Auto";
             this.checkBox_ExposureAuto.UseVisualStyleBackColor = true;
@@ -869,7 +873,7 @@
             this.checkBox_GainAuto.CheckState = System.Windows.Forms.CheckState.Checked;
             this.checkBox_GainAuto.Location = new System.Drawing.Point(12, 320);
             this.checkBox_GainAuto.Name = "checkBox_GainAuto";
-            this.checkBox_GainAuto.Size = new System.Drawing.Size(108, 22);
+            this.checkBox_GainAuto.Size = new System.Drawing.Size(82, 21);
             this.checkBox_GainAuto.TabIndex = 23;
             this.checkBox_GainAuto.Text = "Gain Auto";
             this.checkBox_GainAuto.UseVisualStyleBackColor = true;
@@ -891,7 +895,7 @@
             0,
             131072});
             this.numericUpDownExposureManual.Name = "numericUpDownExposureManual";
-            this.numericUpDownExposureManual.Size = new System.Drawing.Size(84, 25);
+            this.numericUpDownExposureManual.Size = new System.Drawing.Size(84, 19);
             this.numericUpDownExposureManual.TabIndex = 23;
             this.numericUpDownExposureManual.Value = new decimal(new int[] {
             3333,
@@ -909,7 +913,7 @@
             0,
             0});
             this.numericUpDownGain.Name = "numericUpDownGain";
-            this.numericUpDownGain.Size = new System.Drawing.Size(84, 25);
+            this.numericUpDownGain.Size = new System.Drawing.Size(84, 19);
             this.numericUpDownGain.TabIndex = 25;
             this.numericUpDownGain.Value = new decimal(new int[] {
             18,
@@ -923,7 +927,7 @@
             this.labelExposureValue.AutoSize = true;
             this.labelExposureValue.Location = new System.Drawing.Point(286, 292);
             this.labelExposureValue.Name = "labelExposureValue";
-            this.labelExposureValue.Size = new System.Drawing.Size(97, 18);
+            this.labelExposureValue.Size = new System.Drawing.Size(68, 12);
             this.labelExposureValue.TabIndex = 24;
             this.labelExposureValue.Text = "ms (manual)";
             // 
@@ -932,7 +936,7 @@
             this.labelGainValue.AutoSize = true;
             this.labelGainValue.Location = new System.Drawing.Point(286, 324);
             this.labelGainValue.Name = "labelGainValue";
-            this.labelGainValue.Size = new System.Drawing.Size(28, 18);
+            this.labelGainValue.Size = new System.Drawing.Size(19, 12);
             this.labelGainValue.TabIndex = 26;
             this.labelGainValue.Text = "dB";
             // 
@@ -977,7 +981,7 @@
             131072});
             this.numericFocalLength.Location = new System.Drawing.Point(124, 505);
             this.numericFocalLength.Name = "numericFocalLength";
-            this.numericFocalLength.Size = new System.Drawing.Size(120, 25);
+            this.numericFocalLength.Size = new System.Drawing.Size(120, 19);
             this.numericFocalLength.TabIndex = 201;
             this.numericFocalLength.Value = new decimal(new int[] {
             27,
@@ -1000,7 +1004,7 @@
             this.labelContrast.AutoSize = true;
             this.labelContrast.Location = new System.Drawing.Point(286, 481);
             this.labelContrast.Name = "labelContrast";
-            this.labelContrast.Size = new System.Drawing.Size(73, 18);
+            this.labelContrast.Size = new System.Drawing.Size(49, 12);
             this.labelContrast.TabIndex = 203;
             this.labelContrast.Text = "Contrast";
             // 
@@ -1022,7 +1026,7 @@
             this.labelBrightness.AutoSize = true;
             this.labelBrightness.Location = new System.Drawing.Point(286, 554);
             this.labelBrightness.Name = "labelBrightness";
-            this.labelBrightness.Size = new System.Drawing.Size(86, 18);
+            this.labelBrightness.Size = new System.Drawing.Size(60, 12);
             this.labelBrightness.TabIndex = 205;
             this.labelBrightness.Text = "Brightness";
             // 
@@ -1041,19 +1045,71 @@
             // 
             this.numericUpDownContrast.Location = new System.Drawing.Point(404, 481);
             this.numericUpDownContrast.Name = "numericUpDownContrast";
-            this.numericUpDownContrast.Size = new System.Drawing.Size(79, 25);
+            this.numericUpDownContrast.Size = new System.Drawing.Size(79, 19);
             this.numericUpDownContrast.TabIndex = 207;
             // 
             // numericUpDownBrightness
             // 
             this.numericUpDownBrightness.Location = new System.Drawing.Point(404, 554);
             this.numericUpDownBrightness.Name = "numericUpDownBrightness";
-            this.numericUpDownBrightness.Size = new System.Drawing.Size(79, 25);
+            this.numericUpDownBrightness.Size = new System.Drawing.Size(79, 19);
             this.numericUpDownBrightness.TabIndex = 208;
+            // 
+            // numericUpDown1
+            // 
+            this.numericUpDown1.Increment = new decimal(new int[] {
+            100,
+            0,
+            0,
+            0});
+            this.numericUpDown1.Location = new System.Drawing.Point(160, 834);
+            this.numericUpDown1.Maximum = new decimal(new int[] {
+            2000,
+            0,
+            0,
+            0});
+            this.numericUpDown1.Minimum = new decimal(new int[] {
+            1,
+            0,
+            0,
+            0});
+            this.numericUpDown1.Name = "numericUpDown1";
+            this.numericUpDown1.Size = new System.Drawing.Size(84, 19);
+            this.numericUpDown1.TabIndex = 223;
+            this.numericUpDown1.Value = new decimal(new int[] {
+            500,
+            0,
+            0,
+            0});
+            // 
+            // numericUpDown2
+            // 
+            this.numericUpDown2.DecimalPlaces = 1;
+            this.numericUpDown2.Location = new System.Drawing.Point(399, 707);
+            this.numericUpDown2.Maximum = new decimal(new int[] {
+            1000,
+            0,
+            0,
+            0});
+            this.numericUpDown2.Minimum = new decimal(new int[] {
+            1,
+            0,
+            0,
+            0});
+            this.numericUpDown2.Name = "numericUpDown2";
+            this.numericUpDown2.Size = new System.Drawing.Size(84, 19);
+            this.numericUpDown2.TabIndex = 224;
+            this.numericUpDown2.Value = new decimal(new int[] {
+            30,
+            0,
+            0,
+            0});
             // 
             // Form1
             // 
             this.ClientSize = new System.Drawing.Size(1564, 1132);
+            this.Controls.Add(this.numericUpDown2);
+            this.Controls.Add(this.numericUpDown1);
             this.Controls.Add(this.labelFocalLength);
             this.Controls.Add(this.numericFocalLength);
             this.Controls.Add(this.label_mask);
@@ -1149,6 +1205,8 @@
             ((System.ComponentModel.ISupportInitialize)(this.trackBarBrightness)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.numericUpDownContrast)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.numericUpDownBrightness)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.numericUpDown1)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.numericUpDown2)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -1235,6 +1293,8 @@
          private System.Windows.Forms.CheckBox checkBoxUseStarMask;
         private System.Windows.Forms.Label labelFocalLength;
         private System.Windows.Forms.CheckBox checkBoxGrid;
+        private System.Windows.Forms.NumericUpDown numericUpDown1;
+        private System.Windows.Forms.NumericUpDown numericUpDown2;
     }
 }
 

@@ -30,7 +30,7 @@ namespace MeteorDetection
         /// <summary>動画1本分の処理ログを開始する。</summary>
         public void StartSession(string videoPath)
         {
-            string stamp = DateTime.UtcNow.ToString("yyyyMMdd_HHmmss_fff");
+            string stamp = DateTime.Now.ToString("yyyyMMdd_HHmmss_fff");
             _trackEventLog = new StreamWriter(Path.Combine(_dataDir, "track_events_" + stamp + ".csv"), false);
             _trackEventLog.WriteLine("event,timestamp_utc,track_id,confirmed,hits,misses,first_seen_utc,last_seen_utc,pos_x,pos_y,vel_x_px_s,vel_y_px_s,peak_value,history_count,video_path");
             _trackEventLog.WriteLine("# video=" + Escape(videoPath));

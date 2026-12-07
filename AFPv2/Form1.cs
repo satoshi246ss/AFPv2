@@ -145,6 +145,7 @@ namespace AFPv2
 
             IplImageInit();
             AttachTrackConfirmationLog();
+            hb = new FrameHeartbeat(); hb.Start();
 
             // 動画検出用のデフォルト detector を作成し、UI に反映・イベント登録
             try
@@ -380,6 +381,7 @@ namespace AFPv2
             }
 
             timeEndPeriod(16);
+            hb.Dispose();
         }
 
         #region UDP
@@ -532,6 +534,49 @@ namespace AFPv2
                     this.Invoke(new dlgSetString(ShowRText), new object[] { richTextBox1, str });
                     logger.Info(str);
                     //bw.ReportProgress(0, kmd3);
+                }
+                else if (rcvBytes.Length == 85)
+                {
+                    var udpmes = MeteorUdpParser.Parse(rcvBytes);
+                    if(udpmes.Type == MeteorUdpMessageType.Start)
+                    {
+                        Mode = DETECT;
+                        //this.Invoke(new dlgSetColor(SetTimer), new object[] { timerSaveMainTime, RUN });
+                        this.Invoke(new dlgSetColor(SetTimer), new object[] { timerSaveTimeOver, RUN });
+                        //保存処理開始
+                        if (this.States == RUN)
+                        {
+                            ImgSaveFlag = TRUE;
+                            // 過去データ保存
+                            if (appSettings.PreSaveNum > 0)
+                            {
+                                fifo.Saveflag_true_Last(appSettings.PreSaveNum);  // 1fr=0.2s  -> 5fr=1s 
+                            }
+                            this.States = SAVE;
+                            this.udpkv.kalman_init();
+                            pos_mes.init();
+                            logger.Info("Save CMD fish2 recive:Save start.");
+
+                            string savedir = appSettings.SaveDir + DateTime.Now.ToString("yyyyMMdd") + @"\";
+                            // フォルダ (ディレクトリ) が存在しているかどうか確認する
+                            if (!System.IO.Directory.Exists(savedir))
+                            {
+                                System.IO.Directory.CreateDirectory(savedir);
+                            }
+                            string bg_fn = savedir + DateTime.Now.ToString("yyyyMMdd_HHmmss_fff") + string.Format("_{00}_bg", appSettings.NoCapDev);
+                            SaveAvgImage(bg_fn);
+                        }
+                    }
+                    if (udpmes.Type == MeteorUdpMessageType.End)
+                    {
+                        //保存処理終了
+                        Mode = LOST;
+                        this.Invoke(new dlgTimer(ButtonSaveEnd_Click), new object[] { sender, e });
+                    }
+
+                    str = DateTime.Now.ToString("yyyyMMdd_HHmmss_fff") + "MeteorUdpParser:[" + udpmes.Type.ToString() + "]\n";
+                    this.Invoke(new dlgSetString(ShowRText), new object[] { richTextBox1, str });
+                    logger.Info(str);
                 }
                 else
                 {
@@ -992,6 +1037,43 @@ namespace AFPv2
             }
         }
 
+        private string[] fish2FrameLog(string path)
+        {
+            string fileNameWithoutExt = Path.GetFileNameWithoutExtension(path);
+            string pathLog1 = path + fileNameWithoutExt + ".txt";
+            string pathLog2 = System.IO.Path.ChangeExtension(path, ".txt");
+            string pathLog = null;
+            if ((File.Exists(pathLog1)))
+            {
+                pathLog = pathLog1;
+            }
+            else if ((File.Exists(pathLog2)))
+            {
+                pathLog = pathLog2;
+            }
+            else
+            {
+                return null;
+            }
+            return File.ReadAllLines(pathLog);
+        }
+        // 動画のフレームインデックスからタイムスタンプを取得する。フレームログが存在しない場合は現在時刻を返す
+        // フレームログのフォーマット例: separated by space 時刻　ID　timestamp[ns]
+        //2026/11/13 21:00:14 ID:37583 1151086831083454
+        //2026/11/13 21:00:14 ID:37584 1151086864435423
+
+        private DateTime GetFrameTimestamp(string[] framelog, int frameIndex)
+        {
+            if (framelog == null || frameIndex < 0 || frameIndex >= framelog.Length) return DateTime.Now;
+            string[] line0 = framelog[0].Split(' ');
+            string[] line1 = framelog[frameIndex].Split(' ');
+            if (DateTime.TryParse(line0[0]+" "+line0[1], out DateTime timestamp_base))
+            {
+                double timestamp_msec_diff = (long.Parse(line1[3]) - long.Parse(line0[3]))/1000000.0;//ns->ms
+                return timestamp_base.AddMilliseconds(timestamp_msec_diff);
+            }
+            return DateTime.Now;
+        }
         // 動画を開いてフレームごとにパイプラインへ送り、1/2サイズで表示し検出矩形/中心を描画する
         private void ProcessVideoWithPipeline(string path)
         {
@@ -1027,6 +1109,8 @@ namespace AFPv2
                     return;
                 }
 
+                var framelog = fish2FrameLog(path);
+                
                 Mat frame = new Mat();
                 int videoFrameIndex = 0;
                 while (cap.Read(frame) && !frame.Empty())
@@ -1054,11 +1138,11 @@ namespace AFPv2
                         }
 
                         // パイプライン処理（内部で Detector->Tracker->Recorder/UDP を行う）
-                        DateTime frameTimestamp = DateTime.UtcNow;
-                        pipeline.ProcessFrame(gray, maskSmall, frameTimestamp);
+                        DateTime frameTimestamp = GetFrameTimestamp(framelog, videoFrameIndex);
+                        var detections = pipeline.ProcessFrameR(gray, maskSmall, frameTimestamp);
 
                         // 同じ検出を取得して表示用に使う（オフライン処理なので重複しても可）
-                        var detections = detector.Process(gray, maskSmall);
+                        //var detections = detector.Process(gray, maskSmall);
 
                         // 表示用に1/2サイズへ縮小
                         int w2 = Math.Max(1, frame.Width / 2);
@@ -1100,7 +1184,7 @@ namespace AFPv2
 
                                 //Cv2.Rectangle(disp, new OpenCvSharp.Rect(rx, ry, rw, rh), new Scalar(0, 255, 0), 2);
                                 // 中心点は塗りつぶしなしの赤い円（輪郭のみ）
-                                Cv2.Circle(disp, new OpenCvSharp.Point(cx, cy), 4, new Scalar(0, 0, 255), 1);
+                                Cv2.Circle(disp, new OpenCvSharp.Point(cx, cy), 7, new Scalar(0, 0, 255), 1);
                                 Cv2.PutText(disp, d.PeakValue.ToString("F0"), new OpenCvSharp.Point(cx + 6, cy - 6), HersheyFonts.HersheySimplex, 0.5, new Scalar(255, 255, 0), 1);
                             }
 
@@ -1115,6 +1199,7 @@ namespace AFPv2
                                     // 推定位置と速度を取得
                                         var pos = tr.Position;
                                         var vel = tr.VelocityPxPerSec;
+                                        var vel_xy = Math.Sqrt(vel.X * vel.X + vel.Y * vel.Y);
 
                                         // スケール（表示は1/2サイズ）
                                         int tx = (int)(pos.X * 0.5);
@@ -1127,23 +1212,27 @@ namespace AFPv2
                                             foreach (var h in tr.History)
                                             {
                                                 // History の要素は (DateTime T, OpenCvSharp.Point2f Pos) の値タプルなので null チェック不要
-                                                pts.Add(new OpenCvSharp.Point((int)(h.Pos.X * 0.5), (int)(h.Pos.Y * 0.5)));
+                                                if (((h.Pos.X - pos.X) * (h.Pos.X - pos.X) + (h.Pos.Y - pos.Y) * (h.Pos.Y - pos.Y)) > 25) // 近傍の履歴点は描画しない（重なって見えないため）
+                                                {
+                                                    pts.Add(new OpenCvSharp.Point((int)(h.Pos.X * 0.5), (int)(h.Pos.Y * 0.5)));
+                                                }
                                             }
                                             if (pts.Count >= 2) Cv2.Polylines(disp, new[] { pts.ToArray() }, false, new Scalar(255, 200, 0), 2);
                                         }
 
                                         // 推定位置の円（確定済みは緑、暫定は青）
                                         var col = (tr.Confirmed) ? new Scalar(0, 255, 0) : new Scalar(255, 0, 0);
-                                        Cv2.Circle(disp, new OpenCvSharp.Point(tx, ty), 5, col, 2);
+                                        Cv2.Circle(disp, new OpenCvSharp.Point(tx, ty), 9, col, 2);
 
-                                        // ID を表示
-                                        Cv2.PutText(disp, $"ID:{tr.Id}", new OpenCvSharp.Point(tx + 6, ty + 6), HersheyFonts.HersheySimplex, 0.5, col, 1);
+                                        // ID を表示                
+                                        Cv2.PutText(disp, $"ID:{tr.Id}(v:{vel_xy:F1})", new OpenCvSharp.Point(tx + 6, ty + 6), HersheyFonts.HersheySimplex, 0.5, col, 1);
 
                                         // 速度ベクトルを描画（短い矢印）
-                                        double vx = vel.X * 0.5 * 0.1; // 画面スケールと表示縮尺の調整
-                                        double vy = vel.Y * 0.5 * 0.1;
-                                        var endp = new OpenCvSharp.Point((int)(tx + vx), (int)(ty + vy));
-                                        Cv2.ArrowedLine(disp, new OpenCvSharp.Point(tx, ty), endp, col, 2);
+                                        double vx = vel.X * 0.5 * 0.2; // 画面スケールと表示縮尺の調整
+                                        double vy = vel.Y * 0.5 * 0.2;                                       
+                                        int offset = 20; // 矢印の始点を円の中心から少しずらす
+                                        var endp = new OpenCvSharp.Point((int)(tx + vx), (int)(ty + vy) + offset);
+                                        Cv2.ArrowedLine(disp, new OpenCvSharp.Point(tx, ty + offset), endp, col, 1);
                                     }
                                 }
                             }
@@ -1155,7 +1244,8 @@ namespace AFPv2
                             int confirmedTrackCount = 0;
                             try
                             {
-                                confirmedTrackCount = pipeline.Tracker.ActiveTracks.Count(t => t.Confirmed);
+                                confirmedTrackCount = pipeline.Tracker.TotalTrackConfirmedCount;
+                                //confirmedTrackCount = pipeline.Tracker.ActiveTracks.Count(t => t.Confirmed);
                             }
                             catch { }
                             string txtConfirmed = $"Confirmed tracks: {confirmedTrackCount}";
@@ -1177,7 +1267,7 @@ namespace AFPv2
                             Cv2.PutText(disp, txtParams, pt3, HersheyFonts.HersheySimplex, 0.6, new Scalar(255, 255, 255), 1);
 
                             Cv2.ImShow("MeteorDetection - Video", disp);
-                            Cv2.WaitKey(500);
+                            Cv2.WaitKey((int)numericUpDown1.Value);
                         }
                         // maskSmall を解放
                         try { maskSmall?.Dispose(); } catch { }
@@ -1586,6 +1676,21 @@ namespace AFPv2
 
             return (ans + xy);
         }
+        private bool ShouldSkipUiRefresh()
+        {
+            if (this.IsDisposed || this.Disposing || pictureBox1 == null)
+                return true;
+
+            // 非表示/最小化/フォームが見えていない場合は重い UI 変換を省略する
+            if (!this.Visible || this.WindowState == FormWindowState.Minimized)
+                return true;
+
+            if (!pictureBox1.Visible)
+                return true;
+
+            return false;
+        }
+
         /// <summary>
         /// 画像表示ルーチン
         /// </summary>
@@ -1593,6 +1698,7 @@ namespace AFPv2
         private void timerDisplay_Tick(object sender, EventArgs e)
         {
             if (this.States == STOP) return;
+            if (ShouldSkipUiRefresh()) return;
 
             sw.Reset(); sw.Start();
             //int id = System.Threading.Thread.CurrentThread.ManagedThreadId; Console.WriteLine("timerDisplay_Tick ThreadID : " + id);
@@ -2405,6 +2511,7 @@ namespace AFPv2
 
         private async void button_test_Click(object sender, EventArgs e)
         {
+            // 動画ファイルを選択して比較明画像を作成する
             using (var ofd = new OpenFileDialog { Filter = "AVI files|*.avi|All files|*.*" })
             {
                 if (ofd.ShowDialog() != DialogResult.OK) return;

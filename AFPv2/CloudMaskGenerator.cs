@@ -236,7 +236,8 @@ namespace MeteorDetection
         /// ブロック全体が雲に覆われて晴天レベルが雲の明るさに引き上げられるのを防ぐ。
         /// 地平線付近の光害による空の明るさの上昇より大きな値にすること。
         /// （基準フレーム減算が有効な場合は MaxBaselineRiseWithReference を使う）</summary>
-        public double MaxBaselineRise = 30.0;
+        public double MaxBaselineRise = 30.0;//30
+
 
         /// <summary>晴天レベルのブロックマップに掛ける最小値フィルタの半径 [ブロック数]。
         /// 周囲のより暗い(＝晴れた)ブロックに合わせて、雲に覆われたブロックの値を下げる。0で無効。</summary>
@@ -252,7 +253,7 @@ namespace MeteorDetection
         public double OffsetSigma = 3.0;
 
         /// <summary>晴天レベルからの最小オフセット [輝度]。8bit量子化やσの過小推定に対する下限。</summary>
-        public double MinOffset = 30.0;// 3.0
+        public double MinOffset = 50.0;// 3.0
 
         // ---- 後処理 -----------------------------------------------------------
 

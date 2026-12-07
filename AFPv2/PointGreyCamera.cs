@@ -1254,7 +1254,7 @@ namespace AFPv2
                 imgdata_static.alt = alt;
                 imgdata_static.vaz = vaz;
                 imgdata_static.valt = valt;
-                imgdata_static.timestamp = pgr_timestamp;
+                imgdata_static.timestamp = pgr_timestamp;//nsec
                 if (fifo.Count == appSettings.FifoMaxFrame - 1) fifo.EraseLast();
                 fifo.InsertFirst(ref imgdata_static);
 

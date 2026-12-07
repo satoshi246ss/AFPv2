@@ -71,7 +71,7 @@ namespace MeteorDetection
         public int MaxAreaPx { get; set; } = 600;
 
         /// <summary>1フレームあたりの最大検出数。超過時は PeakValue の高い順に残す。</summary>
-        public int MaxDetections { get; set; } = 16;
+        public int MaxDetections { get; set; } = 4;
 
         /// <summary>膨張カーネルサイズ（縮小後座標系, px）。0で膨張なし</summary>
         public int DilateSize { get; set; } = 3;
@@ -88,7 +88,7 @@ namespace MeteorDetection
 
         /// <summary>星マスクの再生成間隔 [フレーム数]。背景（＝恒星位置）はごくゆっくりとしか
         /// 変化しないため毎フレーム再計算する必要はなく、間引くことでCPU負荷を抑える。</summary>
-        public int StarMaskUpdateIntervalFrames { get; set; } = 30;
+        public int StarMaskUpdateIntervalFrames { get; set; } = 120;// 30
 
         /// <summary>直近に生成した星マスクで検出された恒星数（参考情報、UIログ等に利用可）。</summary>
         public int LastStarCount { get; private set; }
@@ -101,7 +101,7 @@ namespace MeteorDetection
 
         /// <summary>雲マスクの再生成間隔 [フレーム数]。星より動きが速いため、星マスクより
         /// 短めの間隔を設定することを推奨する。</summary>
-        public int CloudMaskUpdateIntervalFrames { get; set; } = 15;
+        public int CloudMaskUpdateIntervalFrames { get; set; } = 60; // 15
 
         /// <summary>直近に生成した雲マスクでの雲・月の画面占有率（0〜1、参考情報）。</summary>
         public double LastCloudCoverageRatio { get; private set; }

@@ -148,9 +148,10 @@ namespace AFPv2
         public static int frame_id = 0;
         public static long pgr_frame_id = 0;
         int frame_fifo_id = 0;
+        public FrameHeartbeat hb = new FrameHeartbeat(); // frame_idを保持するだけのクラス。Interlockedで安全に更新可能。
         int id_mon = 0;
         DateTime LiveStartTime;
-        public static long pgr_timestamp; // [us]
+        public static long pgr_timestamp; // [ns]
         //long frame_timestamp; //[us]
         double dFramerate = 0; // Frame rate[fr/s]
         double reqFramerate = 0; // 要求Frame rate[fr/s]

@@ -65,6 +65,10 @@ namespace AFPv2
 
             tracker = new TrackManager(trackerCfg);
 
+            string trackerCameraHost = "localhost";
+            int trackerCameraPort = 24410;
+            var udp = new MeteorUdpSender(trackerCameraHost, trackerCameraPort);
+
             recorder = null;
             try
             {
@@ -75,7 +79,7 @@ namespace AFPv2
             }
             catch { recorder = null; }
 
-            pipeline = new MeteorDetectionPipeline(framedetector, tracker, recorder, null, this.fish2);
+            pipeline = new MeteorDetectionPipeline(framedetector, tracker, recorder, udp, this.fish2);
 
             MakeSmallMask(img_mask, img_mask8u_s, framedetector);
             //Cv2.ImShow("test mask", img_mask); Cv2.WaitKey();
@@ -123,7 +127,7 @@ namespace AFPv2
             }
 
             // パイプライン処理（内部で Detector->Tracker->Recorder/UDP を行う）
-            DateTime frameTimestamp = DateTime.UtcNow;
+            DateTime frameTimestamp = DateTime.Now;
             var detections = pipeline.ProcessFrameR(frame, maskSmall, frameTimestamp);
             int currentDetections = detections?.Count ?? 0;
             totalDetections += currentDetections;
@@ -140,6 +144,19 @@ namespace AFPv2
             {
                 return;
             }
+
+            // UI が非表示の場合は表示用オーバーレイ計算を省略して負荷を抑える
+            if (pictureBox1 == null || !pictureBox1.Visible)
+            {
+                return;
+            }
+
+            bool hasUiContent = showMaskOverlay || (detections != null && detections.Count > 0) || (tracks != null && tracks.Count > 0);
+            if (!hasUiContent)
+            {
+                return;
+            }
+
             //return;
 
             // 同じ検出を取得して表示用に使う（NG オフライン処理なので重複しても可）
@@ -277,8 +294,10 @@ namespace AFPv2
                 Cv2.PutText(disp, txtParams, pt3, HersheyFonts.HersheySimplex, 0.6, new Scalar(255, 255, 255), 1);
                 Cv2.PutText(disp, txtCloud, ptCloud, HersheyFonts.HersheySimplex, 0.5, new Scalar(255, 255, 255), 1);
 
+#if DEBUG
                 Cv2.ImShow("MeteorDetection - Video", disp);
                 Cv2.WaitKey(1);
+#endif
             }
             // maskSmall を解放
             //try { maskSmall?.Dispose(); } catch { }
@@ -295,6 +314,7 @@ namespace AFPv2
         /// </summary>
         public void detect()
         {
+            hb.SetFrameId(frame_id);     // Interlocked代入のみ。負荷はほぼゼロ
             //UsageExample.Grab(imgdata.img, UsageExample.queue, UsageExample.cts.Token);
             //UsageExample.Process(UsageExample.pipeline, UsageExample.queue, img_mask8u_s, UsageExample.cts.Token);
             //UsageExample.pipeline.ProcessFrame(imgdata.img, img_mask8u_s, DateTime.UtcNow);

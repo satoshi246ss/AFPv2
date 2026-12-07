@@ -73,7 +73,7 @@ namespace MeteorDetection
         public static void Grab(Mat img, BlockingCollection<(Mat frame, DateTime t)> queue, CancellationToken token)
         {
             //var frame = new Mat();
-            var t = DateTime.UtcNow;
+            var t = DateTime.Now;
 
             // キューが満杯なら最古のフレームを捨てて最新を優先する（リアルタイム性重視）
             if (queue.Count >= 3 && queue.TryTake(out var old))
@@ -181,7 +181,7 @@ namespace MeteorDetection
                     frame.Dispose();
                 }
 
-                var t = DateTime.UtcNow;
+                var t = DateTime.Now;
 
                 // キューが満杯なら最古のフレームを捨てて最新を優先する（リアルタイム性重視）
                 if (queue.Count >= 3 && queue.TryTake(out var old))
