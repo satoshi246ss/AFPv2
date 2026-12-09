@@ -295,7 +295,7 @@
             this.checkBoxObsAuto.Font = new System.Drawing.Font("MS UI Gothic", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(128)));
             this.checkBoxObsAuto.Location = new System.Drawing.Point(11, 127);
             this.checkBoxObsAuto.Name = "checkBoxObsAuto";
-            this.checkBoxObsAuto.Size = new System.Drawing.Size(108, 24);
+            this.checkBoxObsAuto.Size = new System.Drawing.Size(77, 18);
             this.checkBoxObsAuto.TabIndex = 9;
             this.checkBoxObsAuto.Text = "ObsAuto";
             this.checkBoxObsAuto.UseVisualStyleBackColor = true;
@@ -312,7 +312,7 @@
             this.checkBoxDispAvg.Font = new System.Drawing.Font("MS UI Gothic", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(128)));
             this.checkBoxDispAvg.Location = new System.Drawing.Point(264, 442);
             this.checkBoxDispAvg.Name = "checkBoxDispAvg";
-            this.checkBoxDispAvg.Size = new System.Drawing.Size(103, 24);
+            this.checkBoxDispAvg.Size = new System.Drawing.Size(73, 18);
             this.checkBoxDispAvg.TabIndex = 10;
             this.checkBoxDispAvg.Text = "DispAvg";
             this.checkBoxDispAvg.UseVisualStyleBackColor = true;
@@ -323,7 +323,7 @@
             this.label_X2Y2.Font = new System.Drawing.Font("MS UI Gothic", 11F);
             this.label_X2Y2.Location = new System.Drawing.Point(8, 744);
             this.label_X2Y2.Name = "label_X2Y2";
-            this.label_X2Y2.Size = new System.Drawing.Size(107, 22);
+            this.label_X2Y2.Size = new System.Drawing.Size(74, 15);
             this.label_X2Y2.TabIndex = 11;
             this.label_X2Y2.Text = "label_X2Y2";
             // 
@@ -337,9 +337,9 @@
             this.toolStripStatusLabelFailed,
             this.toolStripStatusLabelGain,
             this.toolStripStatusLabelTemp});
-            this.statusStrip1.Location = new System.Drawing.Point(0, 1087);
+            this.statusStrip1.Location = new System.Drawing.Point(0, 1102);
             this.statusStrip1.Name = "statusStrip1";
-            this.statusStrip1.Size = new System.Drawing.Size(1564, 45);
+            this.statusStrip1.Size = new System.Drawing.Size(1564, 30);
             this.statusStrip1.TabIndex = 13;
             this.statusStrip1.Text = "statusStrip1";
             // 
@@ -347,35 +347,35 @@
             // 
             this.toolStripStatusLabelFramerate.Font = new System.Drawing.Font("Yu Gothic UI", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(128)));
             this.toolStripStatusLabelFramerate.Name = "toolStripStatusLabelFramerate";
-            this.toolStripStatusLabelFramerate.Size = new System.Drawing.Size(141, 38);
+            this.toolStripStatusLabelFramerate.Size = new System.Drawing.Size(96, 25);
             this.toolStripStatusLabelFramerate.Text = "Framerate";
             // 
             // toolStripStatusLabelExposure
             // 
             this.toolStripStatusLabelExposure.Font = new System.Drawing.Font("Yu Gothic UI", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(128)));
             this.toolStripStatusLabelExposure.Name = "toolStripStatusLabelExposure";
-            this.toolStripStatusLabelExposure.Size = new System.Drawing.Size(129, 38);
+            this.toolStripStatusLabelExposure.Size = new System.Drawing.Size(89, 25);
             this.toolStripStatusLabelExposure.Text = "Exposure";
             // 
             // toolStripStatusLabelID
             // 
             this.toolStripStatusLabelID.Font = new System.Drawing.Font("Yu Gothic UI", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(128)));
             this.toolStripStatusLabelID.Name = "toolStripStatusLabelID";
-            this.toolStripStatusLabelID.Size = new System.Drawing.Size(120, 38);
+            this.toolStripStatusLabelID.Size = new System.Drawing.Size(81, 25);
             this.toolStripStatusLabelID.Text = "FrameID";
             // 
             // toolStripStatusLabelFailed
             // 
             this.toolStripStatusLabelFailed.Font = new System.Drawing.Font("Yu Gothic UI", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(128)));
             this.toolStripStatusLabelFailed.Name = "toolStripStatusLabelFailed";
-            this.toolStripStatusLabelFailed.Size = new System.Drawing.Size(85, 38);
+            this.toolStripStatusLabelFailed.Size = new System.Drawing.Size(59, 25);
             this.toolStripStatusLabelFailed.Text = "failed";
             // 
             // toolStripStatusLabelGain
             // 
             this.toolStripStatusLabelGain.Font = new System.Drawing.Font("Yu Gothic UI", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(128)));
             this.toolStripStatusLabelGain.Name = "toolStripStatusLabelGain";
-            this.toolStripStatusLabelGain.Size = new System.Drawing.Size(81, 38);
+            this.toolStripStatusLabelGain.Size = new System.Drawing.Size(56, 25);
             this.toolStripStatusLabelGain.Text = "Gaim";
             // 
             // toolStripStatusLabelTemp
@@ -383,7 +383,7 @@
             this.toolStripStatusLabelTemp.BorderStyle = System.Windows.Forms.Border3DStyle.Sunken;
             this.toolStripStatusLabelTemp.Font = new System.Drawing.Font("Yu Gothic UI", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(128)));
             this.toolStripStatusLabelTemp.Name = "toolStripStatusLabelTemp";
-            this.toolStripStatusLabelTemp.Size = new System.Drawing.Size(168, 38);
+            this.toolStripStatusLabelTemp.Size = new System.Drawing.Size(114, 25);
             this.toolStripStatusLabelTemp.Text = "SensorTemp";
             // 
             // buttonMove
@@ -414,13 +414,12 @@
             // checkBox_DispMode
             // 
             this.checkBox_DispMode.AutoSize = true;
-            this.checkBox_DispMode.Checked = true;
-            this.checkBox_DispMode.CheckState = System.Windows.Forms.CheckState.Checked;
+            this.checkBox_DispMode.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Center;
             this.checkBox_DispMode.Location = new System.Drawing.Point(12, 719);
             this.checkBox_DispMode.Name = "checkBox_DispMode";
-            this.checkBox_DispMode.Size = new System.Drawing.Size(81, 21);
+            this.checkBox_DispMode.Size = new System.Drawing.Size(58, 11);
             this.checkBox_DispMode.TabIndex = 17;
-            this.checkBox_DispMode.Text = "DispMode";
+            this.checkBox_DispMode.Text = "Cal. Mode M";
             this.checkBox_DispMode.UseVisualStyleBackColor = true;
             this.checkBox_DispMode.CheckedChanged += new System.EventHandler(this.checkBox_WideDR_CheckedChanged);
             // 
@@ -802,7 +801,7 @@
             this.checkBoxShowMaskOverlay.CheckState = System.Windows.Forms.CheckState.Checked;
             this.checkBoxShowMaskOverlay.Location = new System.Drawing.Point(264, 862);
             this.checkBoxShowMaskOverlay.Name = "checkBoxShowMaskOverlay";
-            this.checkBoxShowMaskOverlay.Size = new System.Drawing.Size(138, 21);
+            this.checkBoxShowMaskOverlay.Size = new System.Drawing.Size(131, 16);
             this.checkBoxShowMaskOverlay.TabIndex = 221;
             this.checkBoxShowMaskOverlay.Text = "マスク除外領域を表示";
             this.checkBoxShowMaskOverlay.UseVisualStyleBackColor = true;
@@ -815,7 +814,7 @@
             this.checkBoxUseStarMask.CheckState = System.Windows.Forms.CheckState.Checked;
             this.checkBoxUseStarMask.Location = new System.Drawing.Point(264, 832);
             this.checkBoxUseStarMask.Name = "checkBoxUseStarMask";
-            this.checkBoxUseStarMask.Size = new System.Drawing.Size(102, 21);
+            this.checkBoxUseStarMask.Size = new System.Drawing.Size(95, 16);
             this.checkBoxUseStarMask.TabIndex = 222;
             this.checkBoxUseStarMask.Text = "星マスクを適用";
             this.checkBoxUseStarMask.UseVisualStyleBackColor = true;
@@ -860,7 +859,7 @@
             this.checkBox_ExposureAuto.CheckState = System.Windows.Forms.CheckState.Checked;
             this.checkBox_ExposureAuto.Location = new System.Drawing.Point(12, 292);
             this.checkBox_ExposureAuto.Name = "checkBox_ExposureAuto";
-            this.checkBox_ExposureAuto.Size = new System.Drawing.Size(106, 21);
+            this.checkBox_ExposureAuto.Size = new System.Drawing.Size(99, 16);
             this.checkBox_ExposureAuto.TabIndex = 22;
             this.checkBox_ExposureAuto.Text = "Exposure Auto";
             this.checkBox_ExposureAuto.UseVisualStyleBackColor = true;
@@ -873,7 +872,7 @@
             this.checkBox_GainAuto.CheckState = System.Windows.Forms.CheckState.Checked;
             this.checkBox_GainAuto.Location = new System.Drawing.Point(12, 320);
             this.checkBox_GainAuto.Name = "checkBox_GainAuto";
-            this.checkBox_GainAuto.Size = new System.Drawing.Size(82, 21);
+            this.checkBox_GainAuto.Size = new System.Drawing.Size(75, 16);
             this.checkBox_GainAuto.TabIndex = 23;
             this.checkBox_GainAuto.Text = "Gain Auto";
             this.checkBox_GainAuto.UseVisualStyleBackColor = true;
@@ -946,7 +945,7 @@
             this.label_mask.Font = new System.Drawing.Font("MS UI Gothic", 11F);
             this.label_mask.Location = new System.Drawing.Point(120, 802);
             this.label_mask.Name = "label_mask";
-            this.label_mask.Size = new System.Drawing.Size(63, 22);
+            this.label_mask.Size = new System.Drawing.Size(43, 15);
             this.label_mask.TabIndex = 24;
             this.label_mask.Text = "label1";
             // 
@@ -1015,7 +1014,7 @@
             this.trackBarContrast.Maximum = 300;
             this.trackBarContrast.Minimum = 50;
             this.trackBarContrast.Name = "trackBarContrast";
-            this.trackBarContrast.Size = new System.Drawing.Size(160, 69);
+            this.trackBarContrast.Size = new System.Drawing.Size(160, 45);
             this.trackBarContrast.TabIndex = 204;
             this.trackBarContrast.TickFrequency = 25;
             this.trackBarContrast.Value = 100;
@@ -1037,7 +1036,7 @@
             this.trackBarBrightness.Maximum = 100;
             this.trackBarBrightness.Minimum = -100;
             this.trackBarBrightness.Name = "trackBarBrightness";
-            this.trackBarBrightness.Size = new System.Drawing.Size(160, 69);
+            this.trackBarBrightness.Size = new System.Drawing.Size(160, 45);
             this.trackBarBrightness.TabIndex = 206;
             this.trackBarBrightness.TickFrequency = 20;
             // 

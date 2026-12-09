@@ -1,5 +1,6 @@
 ﻿//using PylonC.NETSupportLibrary;
 //using MtLibrary;
+using AllSkyCamera;
 using MeteorDetection;
 using MtLibrary2;
 using OpenCvSharp;
@@ -34,6 +35,7 @@ namespace AFPv2
         Star star = new Star();
 
         public AllSkyCamera.FisheyeCameraModel fish2 = new AllSkyCamera.FisheyeCameraModel(2608, 2608, 2.7 / 0.00345);
+        public AllSkyCamera.FisheyeCalibration fish2cal = null;
 
         // オーバーレイ表示用ビットマップとロック
         private Bitmap overlayBitmap = null;
@@ -288,6 +290,24 @@ namespace AFPv2
                 // ignore if settings are unavailable
             }
 
+            // SkyCal loading
+            try
+            {
+                fish2cal = FisheyeCalibration.Load(@"D:\img_data\data\SkyCal\calibration.json");//"D:\skycal\calibration.json");   // 既定は最新の設置期間
+            }
+            catch
+            {
+                // error loading calibration, message to user
+                MessageBox.Show("Failed to load calibration.json. Please check the file path and format.", "Calibration Load Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            double az, alt;
+            if (fish2cal.PixelToHorizontal(1500.0, 1200.0, out az, out alt)) { Console.WriteLine($"1500,1200 Az: {az}, Alt: {alt}"); }   // az: 北0度・東回り
+            double x, y;
+            if (fish2cal.HorizontalToPixel(az, alt, out x, out y)) { Console.WriteLine($"az alt X: {x}, Y: {y}"); }
+            if (fish2cal.HorizontalToPixel(120.0, 45.0, out x, out y)) { Console.WriteLine($"120,45 X: {x}, Y: {y}"); }
+            //fish2cal.PixelToHorizontalSouth(1500.0, 1200.0, out az, out alt);          // az: 南0度・西回り
+
+
             // Add a runtime checkbox to toggle Az/Alt grid overlay next to existing controls
             try
             {
@@ -320,7 +340,7 @@ namespace AFPv2
             string trackerCamHost = @"192.168.1.221";
             int cameraport = 22222;
             string outbasedir = @"D:\img_data\data\";
-            MeteorDetection.UsageExample.Init(trackerCamHost, cameraport, outbasedir, fish2);
+            //MeteorDetection.UsageExample.Init(trackerCamHost, cameraport, outbasedir, fish2);
         }
 
             
@@ -538,7 +558,7 @@ namespace AFPv2
                 else if (rcvBytes.Length == 85)
                 {
                     var udpmes = MeteorUdpParser.Parse(rcvBytes);
-                    if(udpmes.Type == MeteorUdpMessageType.Start)
+                    if(udpmes.Cmd == MeteorUdpMessageType.Start)
                     {
                         Mode = DETECT;
                         //this.Invoke(new dlgSetColor(SetTimer), new object[] { timerSaveMainTime, RUN });
@@ -567,14 +587,14 @@ namespace AFPv2
                             SaveAvgImage(bg_fn);
                         }
                     }
-                    if (udpmes.Type == MeteorUdpMessageType.End)
+                    if (udpmes.Cmd == MeteorUdpMessageType.End)
                     {
                         //保存処理終了
                         Mode = LOST;
                         this.Invoke(new dlgTimer(ButtonSaveEnd_Click), new object[] { sender, e });
                     }
 
-                    str = DateTime.Now.ToString("yyyyMMdd_HHmmss_fff") + "MeteorUdpParser:[" + udpmes.Type.ToString() + "]\n";
+                    str = DateTime.Now.ToString("yyyyMMdd_HHmmss_fff") + "MeteorUdpParser:[" + udpmes.Cmd.ToString() + "]\n";
                     this.Invoke(new dlgSetString(ShowRText), new object[] { richTextBox1, str });
                     logger.Info(str);
                 }
@@ -1595,7 +1615,7 @@ namespace AFPv2
         {
             if (checkBox_DispMode.Checked)
             {
-                buttonMove_Click(sender, e);
+                //buttonMove_Click(sender, e);
             }
         }
 
@@ -2222,13 +2242,27 @@ namespace AFPv2
                 try
                 {
                     double azDeg, altDeg;
-                    if (fish2 != null && fish2.PixelToHorizontal(ix, iy, out azDeg, out altDeg))
+                    if (checkBox_DispMode.Checked)
                     {
-                        outstr = string.Format("Pixel=({0},{1}) => Az={2:F3}°, Alt={3:F3}°\n", ix, iy, azDeg, altDeg);
+                        if (fish2 != null && fish2.PixelToHorizontalSouth(ix, iy, out azDeg, out altDeg))
+                        {
+                            outstr = string.Format("Pixel=({0},{1}) => Az={2:F3}°, Alt={3:F3}°\n", ix, iy, azDeg, altDeg);
+                        }
+                        else
+                        {
+                            outstr = string.Format("Pixel=({0},{1}) => Az/Alt out of range\n", ix, iy);
+                        }
                     }
                     else
                     {
-                        outstr = string.Format("Pixel=({0},{1}) => Az/Alt out of range\n", ix, iy);
+                        if (fish2cal != null && fish2cal.PixelToHorizontalSouth(ix, iy, out azDeg, out altDeg))
+                        {
+                            outstr = string.Format("Pixel(skycal)=({0},{1}) => Az={2:F3}°, Alt={3:F3}°\n", ix, iy, azDeg, altDeg);
+                        }
+                        else
+                        {
+                            outstr = string.Format("Pixel(skycal)=({0},{1}) => Az/Alt out of range\n", ix, iy);
+                        }
                     }
                 }
                 catch (Exception ex)
@@ -2364,7 +2398,7 @@ namespace AFPv2
 
             buttonMove.Enabled = false;
 
-            star_auto_check();
+            //star_auto_check();
 
             buttonMove.Enabled = true;
         }

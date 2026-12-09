@@ -612,21 +612,7 @@ namespace AFPv2
             lap1 = (1 - alpha) * lap1 + alpha * elapsed1 / sf;
             lap2 = (1 - alpha) * lap2 + alpha * elapsed2 / sf;
             fr_str = String.Format("ID:{0,5:D1} L0:{1,4:F2} L1:{2,4:F2} L2:{3,4:F2}", frame_id, lap0, lap1, lap2);
-
-            // ワイドダイナミックレンジ用設定 Exp 100-1-100-1-
-            if (checkBox_DispMode.Checked)
-            {
-                // IDS
-                if (cam_maker == Camera_Maker.IDS)
-                {
-                  //  statusRet = cam.Timing.Exposure.Get(out gx);
-                  //  if (gx > set_exposure - 1)
-                  //      statusRet = cam.Timing.Exposure.Set(set_exposure1);
-                  //  else
-                  //      statusRet = cam.Timing.Exposure.Set(set_exposure);
-                }
-            }
-        }
+         }
         public void SaveAvgImage(string fn = "AvgImage")
         {
             using (Mat img_avg = img_mask.Clone())

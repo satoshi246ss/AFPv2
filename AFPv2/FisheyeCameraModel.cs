@@ -38,7 +38,7 @@ namespace AllSkyCamera
         }
     }
 
-    public sealed class FisheyeCameraModel
+    public sealed class FisheyeCameraModel : ISkyPixelTransform
     {
         private const double Deg2Rad = Math.PI / 180.0;
         private const double Rad2Deg = 180.0 / Math.PI;
@@ -141,12 +141,53 @@ namespace AllSkyCamera
             y = _cy + dy;
             return true;
         }
+        public bool HorizontalToPixelSouth(double azDeg, double altDeg, out double x, out double y)
+        {
+            azDeg += 180.0;  // 南0度・西回りに変換
+            return HorizontalToPixel(azDeg, altDeg, out x, out y);
+        }
 
         // ---- 2. CCD座標 -> 地平座標 -----------------------------------------
 
-        /// <summary>CCD座標(x,y)[px] から 地平座標(Az,Alt)[deg] へ変換する。Az は 0〜360。</summary>
-        /// <returns>光軸から MaxThetaDeg を超える点なら false</returns>
+            /// <summary>CCD座標(x,y)[px] から 地平座標(Az,Alt)[deg] へ変換する。Az は 0〜360。</summary>
+            /// <returns>光軸から MaxThetaDeg を超える点なら false</returns>
         public bool PixelToHorizontal(double x, double y, out double azDeg, out double altDeg)
+        {
+            UpdateMatrix();
+
+            double dx = x - _cx;
+            double dy = y - _cy;
+            if (MirrorX) dx = -dx;
+
+            double r = Math.Sqrt(dx * dx + dy * dy);
+            double theta = RhoToTheta(r / _f);
+
+            if (double.IsNaN(theta) || theta > MaxThetaDeg * Deg2Rad)
+            {
+                azDeg = double.NaN; altDeg = double.NaN;
+                return false;
+            }
+
+            double sinT = Math.Sin(theta), cosT = Math.Cos(theta);
+            double cx, cy;
+            if (r < 1e-12) { cx = 0; cy = 0; }
+            else { cx = sinT * dx / r; cy = sinT * dy / r; }
+            double cz = cosT;
+
+            // 逆回転 (直交行列なので転置)
+            double hE = _m[0] * cx + _m[3] * cy + _m[6] * cz;
+            double hN = _m[1] * cx + _m[4] * cy + _m[7] * cz;
+            double hU = _m[2] * cx + _m[5] * cy + _m[8] * cz;
+
+            altDeg = Math.Asin(Clamp(hU, -1.0, 1.0)) * Rad2Deg;
+            double az = Math.Atan2(hE, hN) * Rad2Deg;
+            if (az < 0) az += 360.0;
+            az += 180.0;  // 北0度・東回りに変換
+            if (az >= 360.0) az -= 360.0;
+            azDeg = az;
+            return true;
+        }
+        public bool PixelToHorizontalSouth(double x, double y, out double azDeg, out double altDeg)
         {
             UpdateMatrix();
 
